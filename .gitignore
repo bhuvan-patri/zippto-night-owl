@@ -1,0 +1,9 @@
+tmp/
+private/
+.venv/
+.env*
+.streamlit/secrets.toml
+__pycache__/
+*.zip
+*.duckdb*
+*.pyc
