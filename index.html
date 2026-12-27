@@ -4,11 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zippto Night Owl · Delivery economics</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23132841'/%3E%3Cpath d='M18 4A12 12 0 1 0 28 19A11 11 0 0 1 18 4' fill='%238ef1d9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.js">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.css" media="print" onload="this.media='all'">
 <style>
 body{margin:0;background:#f4f7fa;color:#142c47;font:16px/1.45 'Segoe UI',Arial,sans-serif}
 #launch{max-width:800px;margin:6vh auto;padding:24px}
 #launch a{color:#00665c}
+#launch .box{border:1px solid #d9e4ea;background:white;padding:18px;border-radius:12px}
+#launch summary{cursor:pointer;color:#00665c;font-weight:600}
+#launch table{width:100%;text-align:left;font-variant-numeric:tabular-nums;margin-top:12px}
+#launch td,#launch th{padding:5px;border-bottom:1px solid #e3edf3}
+#launch progress{width:100%;accent-color:#07766b}
+#launch b{color:#046c65;letter-spacing:.12em}
+#launch a{text-decoration:underline}
+#launch .more{font-size:.88rem}
 #launch h1{font-size:2rem;letter-spacing:-1px}
 #launch p{color:#445978}
 #root{height:100dvh}
@@ -19,6 +30,17 @@ body{margin:0;background:#f4f7fa;color:#142c47;font:16px/1.45 'Segoe UI',Arial,s
 <b>ZIPPTO / NIGHT OWL</b>
 <h1>Night orders lost ₹21.52 each.</h1>
 <p>29,343 night deliveries earned ₹48.71 per order before stores. The store bill absorbed ₹70.23.</p>
+<details open class="box">
+<summary>Night economics by city · 28 Sep to 22 Nov</summary>
+<table><thead><tr><th>City</th><th>Orders</th><th>Per order</th><th>Total CM</th></tr></thead>
+<tbody>
+<tr><td>Bengaluru</td><td>10,070</td><td>−₹1.77</td><td>−₹17,816</td></tr>
+<tr><td>Mumbai</td><td>8,973</td><td>−₹9.41</td><td>−₹84,422</td></tr>
+<tr><td>Gurugram</td><td>5,239</td><td>−₹50.65</td><td>−₹265,380</td></tr>
+<tr><td>Hyderabad</td><td>5,061</td><td>−₹52.14</td><td>−₹263,896</td></tr>
+</tbody></table></details>
+<p class="more">Free delivery raised orders per assigned user by 14.85% but cut contribution by ₹12.48. Test paid nights in Bengaluru before expanding.</p>
+<progress aria-label="Loading Streamlit"></progress>
 <p id="status">Loading Streamlit in your browser. The first visit downloads the Python runtime.</p>
 <a href="./output/pdf/Zippto-Night-Owl.pdf">Read the CFO memo and report</a>
 </section>
@@ -28,8 +50,8 @@ const root = document.getElementById("root");
 const launch = document.getElementById("launch");
 const names = ["streamlit_app.py","metrics.py","ask.py","dashboard.css","data/facts.parquet",
  "data/repeats.parquet","output/experiment.json","output/policy.json","output/forecast.json",
- "output/answer_table.json","output/answers.json","output/pdf/Zippto-Night-Owl.pdf","sql/answers.sql"];
-const files = Object.fromEntries(names.map(path=>[path,{url:new URL(path,location.href).href}]));
+ "output/answer_table.json","output/answers.json"];
+const files = Object.fromEntries(names.map(path=>[path,{url:new URL(path+"?release=2",location.href).href}]));
 try {
   const {mount} = await import("https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.js");
   const observer=new MutationObserver(()=>{

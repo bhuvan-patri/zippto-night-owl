@@ -1,5 +1,6 @@
 """Zippto Night Owl. Run with streamlit run streamlit_app.py."""
 import json
+import sys
 from pathlib import Path
 
 import altair as alt
@@ -9,6 +10,9 @@ from metrics import ARMS, BANDS, CITIES, PERIODS, MEASURES, select, customers, g
 
 st.set_page_config(page_title="Night Owl · Zippto", page_icon="🌙", layout="wide")
 st.html('<style>' + Path('dashboard.css').read_text(encoding='utf8') + '</style>')
+# On Pages the app runs in a browser worker without Streamlit's media server.
+BROWSER = sys.platform == 'emscripten'
+SITE = 'https://bhuvan-patri.github.io/zippto-night-owl/'
 NAVY, TEAL, LOSS = '#18365A', '#087F75', '#D15A48'
 
 
@@ -143,8 +147,11 @@ def performance(rows, repeats, choices):
         table=group(rows,key)[['Orders','GMV','AOV','Margin/order','Margin','On-time %','Net GMV','Refund %']]
         table.index.name=labels[key]
         st.dataframe(table.round(2),width='stretch',height=245)
-        st.download_button('Download this breakdown',table.to_csv(float_format='%.6f').encode(),
-                           file_name='zippto-breakdown.csv',mime='text/csv')
+        if BROWSER:
+            st.caption('Use the table toolbar to download these rows as CSV.')
+        else:
+            st.download_button('Download this breakdown',table.to_csv(float_format='%.6f').encode(),
+                               file_name='zippto-breakdown.csv',mime='text/csv')
     with st.expander('Definitions and allocation rules'):
         st.write('Night runs from midnight up to 04:00 IST, excluding 04:00. Repeat means two or more deliveries among buyers in this exact selection. On time includes equality. Before launch, groups refer to future assignment.')
         st.write('The cost sheet defines net revenue as 22% of discounted GMV plus the fee. Each enabled store pays ₹2,300 every night. Split this across that store’s nightly deliveries before filtering by group or hour. All 896 store-nights had orders. Arm-level allocations are descriptive. Use the experiment for treatment effects.')
@@ -259,10 +266,15 @@ else:
     st.subheader('Trace the numbers')
     st.write('340,249 raw events → 336,547 unique IDs → 316,981 clean deliveries. The time conversion changes the day or night classification of 15,602 deliveries.')
     report=Path('output/pdf/Zippto-Night-Owl.pdf')
-    if report.exists():
+    if BROWSER:
+        st.link_button('Open CFO memo and full report',SITE+report.as_posix())
+    elif report.exists():
         st.download_button('Download CFO memo and full report',report.read_bytes(),report.name,'application/pdf')
     for row in read('answer_table'):
         with st.expander(row['id']+'  ·  '+row['question']):
             st.write(row['answer'])
             st.code(row['sql'],language='sql')
-    st.download_button('Download all 12 SQL queries',Path('sql/answers.sql').read_bytes(),'answers.sql')
+    if BROWSER:
+        st.link_button('Open all 12 SQL queries',SITE+'sql/answers.sql')
+    else:
+        st.download_button('Download all 12 SQL queries',Path('sql/answers.sql').read_bytes(),'answers.sql')
