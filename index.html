@@ -48,10 +48,21 @@ body{margin:0;background:#f4f7fa;color:#142c47;font:16px/1.45 'Segoe UI',Arial,s
 <script type="module">
 const root = document.getElementById("root");
 const launch = document.getElementById("launch");
+// Streamlit runs in a worker, so build the download in the viewer's browser.
+root.addEventListener("click", event => {
+  const button = event.target.closest("button.export[data-csv]");
+  if (!button) return;
+  const link = document.createElement("a");
+  link.href = "data:text/csv;charset=utf-8;base64," + button.dataset.csv;
+  link.download = "zippto-breakdown.csv";
+  document.body.append(link);
+  link.click();
+  link.remove();
+});
 const names = ["streamlit_app.py","metrics.py","ask.py","dashboard.css","data/facts.parquet",
  "data/repeats.parquet","output/experiment.json","output/policy.json","output/forecast.json",
  "output/answer_table.json","output/answers.json"];
-const files = Object.fromEntries(names.map(path=>[path,{url:new URL(path+"?release=2",location.href).href}]));
+const files = Object.fromEntries(names.map(path=>[path,{url:new URL(path+"?release=3",location.href).href}]));
 try {
   const {mount} = await import("https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.js");
   const observer=new MutationObserver(()=>{

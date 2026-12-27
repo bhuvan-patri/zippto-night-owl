@@ -38,3 +38,6 @@ h3 {font-size:1.15rem!important;letter-spacing:-.025em!important;padding:0!impor
 @media(max-width:1030px){.tiles {grid-template-columns:repeat(3,1fr)}.metric strong{font-size:1.4rem}}
 @media(max-width:650px){.tiles{grid-template-columns:repeat(2,1fr);gap:7px}.metric{padding:11px}.decision{gap:10px;padding:16px}.brand>.tag{display:none}.block-container{padding:1.2rem 1rem}.barrow{font-size:.75rem}}
 .moon{height:27px;width:27px;box-shadow:inset 7px -6px 0 0 #8ef1d9;transform:rotate(-12deg);border-radius:50%;position:relative}.moon::after{content:"✦";color:white;position:absolute;top:-4px;right:0;font-size:18px}
+
+button.export{cursor:pointer;font:inherit;font-size:.88rem;border:1px solid #087F75;color:#06665d;background:white;padding:.45rem .9rem;border-radius:8px}
+button.export:hover{color:white;background:#087F75}

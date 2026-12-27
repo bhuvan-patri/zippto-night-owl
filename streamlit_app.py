@@ -1,4 +1,5 @@
 """Zippto Night Owl. Run with streamlit run streamlit_app.py."""
+import base64
 import json
 import sys
 from pathlib import Path
@@ -147,10 +148,13 @@ def performance(rows, repeats, choices):
         table=group(rows,key)[['Orders','GMV','AOV','Margin/order','Margin','On-time %','Net GMV','Refund %']]
         table.index.name=labels[key]
         st.dataframe(table.round(2),width='stretch',height=245)
+        data = table.to_csv(float_format='%.6f').encode()
         if BROWSER:
-            st.caption('Use the table toolbar to download these rows as CSV.')
+            # Pass the selected rows to the browser without uploading them.
+            encoded = base64.b64encode(data).decode('ascii')
+            st.html(f'<button class="export" data-csv="{encoded}">Download this breakdown</button>')
         else:
-            st.download_button('Download this breakdown',table.to_csv(float_format='%.6f').encode(),
+            st.download_button('Download this breakdown',data,
                                file_name='zippto-breakdown.csv',mime='text/csv')
     with st.expander('Definitions and allocation rules'):
         st.write('Night runs from midnight up to 04:00 IST, excluding 04:00. Repeat means two or more deliveries among buyers in this exact selection. On time includes equality. Before launch, groups refer to future assignment.')
