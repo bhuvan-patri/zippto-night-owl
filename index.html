@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zippto Night Owl · Delivery economics</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.css">
+<style>
+body{margin:0;background:#f4f7fa;color:#142c47;font:16px/1.45 'Segoe UI',Arial,sans-serif}
+#launch{max-width:800px;margin:6vh auto;padding:24px}
+#launch a{color:#00665c}
+#launch h1{font-size:2rem;letter-spacing:-1px}
+#launch p{color:#445978}
+#root{height:100dvh}
+</style>
+</head>
+<body>
+<section id="launch">
+<b>ZIPPTO / NIGHT OWL</b>
+<h1>Night orders lost ₹21.52 each.</h1>
+<p>29,343 night deliveries earned ₹48.71 per order before stores. The store bill absorbed ₹70.23.</p>
+<p id="status">Loading Streamlit in your browser. The first visit downloads the Python runtime.</p>
+<a href="./output/pdf/Zippto-Night-Owl.pdf">Read the CFO memo and report</a>
+</section>
+<main id="root"></main>
+<script type="module">
+const root = document.getElementById("root");
+const launch = document.getElementById("launch");
+const names = ["streamlit_app.py","metrics.py","ask.py","dashboard.css","data/facts.parquet",
+ "data/repeats.parquet","output/experiment.json","output/policy.json","output/forecast.json",
+ "output/answer_table.json","output/answers.json","output/pdf/Zippto-Night-Owl.pdf","sql/answers.sql"];
+const files = Object.fromEntries(names.map(path=>[path,{url:new URL(path,location.href).href}]));
+try {
+  const {mount} = await import("https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.js");
+  const observer=new MutationObserver(()=>{
+    if(root.querySelector('.brand') || root.querySelector('[data-testid=stException]')){
+      launch.remove();
+      observer.disconnect();
+    }
+  });
+  observer.observe(root,{subtree:true,childList:true});
+  mount({entrypoint:"streamlit_app.py",files,
+    streamlitConfig:{"theme.base":"light","theme.primaryColor":"#087F75",
+      "theme.backgroundColor":"#F4F7FA","theme.secondaryBackgroundColor":"#FFFFFF",
+      "theme.textColor":"#162944","client.toolbarMode":"minimal"}
+  },root);
+} catch (error) {
+  document.getElementById("status").textContent="Streamlit could not load. Check your network and reload.";
+  console.error(error);
+}
+</script>
+</body></html>

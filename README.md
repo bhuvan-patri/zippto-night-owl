@@ -2,7 +2,7 @@
 
 **A night order earns ₹48.71 before the store bill and loses ₹21.52 after it.** Charging the ₹25 fee improves the outlook. Bengaluru is the only city whose paid scenario stays positive in both four-week periods and with a 10% drop in variable contribution.
 
-[Read the CFO memo and report](output/pdf/Zippto-Night-Owl.pdf) · [12 answers with SQL](output/answers.md) · [Open the Streamlit source](streamlit_app.py)
+[Live Streamlit dashboard](https://bhuvan-patri.github.io/zippto-night-owl/) · [Read the CFO memo and report](output/pdf/Zippto-Night-Owl.pdf) · [12 answers with SQL](output/answers.md) · [Open the Streamlit source](streamlit_app.py)
 
 ## Decision
 
@@ -60,3 +60,4 @@ The included PDF uses Segoe UI and Consolas on Windows. The report script also s
 | Where can a result be challenged? | [All SQL](sql/answers.sql), [unrounded results](output/answers.json), [independent Decimal calculation](tests/independent.py), [reconciliation tests](tests/verify.py) and the AI judgment discussion on page 8. |
 
 All monetary figures are INR. W01 starts 3 August 2026. W09 starts 28 September. The final sales date is 22 November. Midnight is inclusive and 04:00 is exclusive.
+
