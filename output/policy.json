@@ -1,0 +1,418 @@
+{
+  "totals": {
+    "all": {
+      "actual_cm": -631513.43,
+      "paid_cm": -368028.92,
+      "free_cm": -892395.04,
+      "fixed": 2060800.0,
+      "paid_ci95": [
+        -424256.26,
+        -311801.58
+      ]
+    },
+    "first": {
+      "actual_cm": -305141.37,
+      "paid_cm": -195352.28,
+      "free_cm": -413888.4,
+      "fixed": 1030400.0,
+      "paid_ci95": [
+        -228316.83,
+        -162387.74
+      ]
+    },
+    "last": {
+      "actual_cm": -326372.06,
+      "paid_cm": -172676.63,
+      "free_cm": -478506.64,
+      "fixed": 1030400.0,
+      "paid_ci95": [
+        -206625.57,
+        -138727.7
+      ]
+    }
+  },
+  "same_sign": {
+    "Bengaluru": {
+      "actual": false,
+      "paid": true,
+      "free": true
+    },
+    "Gurugram": {
+      "actual": true,
+      "paid": true,
+      "free": true
+    },
+    "Hyderabad": {
+      "actual": true,
+      "paid": true,
+      "free": true
+    },
+    "Mumbai": {
+      "actual": true,
+      "paid": false,
+      "free": true
+    }
+  },
+  "method": {
+    "scope": "Night CM in INR. Observed policy vs everyone paying or everyone waived, same stores.",
+    "rollout": "Each city arm mean variable CM per assigned user, zeros included, times city users less the full fixed bill. National totals sum cities. Assumes stable mix, capacity and no effects on other users when coverage changes.",
+    "paid_ci95": "Pointwise normal interval using independent customer totals, fixed bills and city populations. City variances add. No allowance for rollout risk.",
+    "stress": "90% and 110% of variable contribution, equivalent to scaling orders at fixed unit mix.",
+    "break_even_pct": "Share of scenario variable contribution needed to cover fixed cost. Above 100% requires growth.",
+    "split": "Weeks 1-4 and 5-8 reuse the same assigned users. Sign stability is descriptive only."
+  },
+  "all": {
+    "Bengaluru": {
+      "orders": 10070,
+      "fixed": 515200.0,
+      "assigned": 14374,
+      "paid_assigned": 7119,
+      "free_assigned": 7255,
+      "actual_cm": -17815.72,
+      "actual_stress": [
+        -67554.15,
+        31922.7
+      ],
+      "actual_break_even_pct": 103.58,
+      "paid_cm": 75430.2,
+      "paid_stress": [
+        16367.18,
+        134493.22
+      ],
+      "paid_break_even_pct": 87.23,
+      "free_cm": -109313.69,
+      "free_stress": [
+        -149902.32,
+        -68725.06
+      ],
+      "free_break_even_pct": 126.93,
+      "paid_ci95": [
+        42433.05,
+        108427.36
+      ]
+    },
+    "Gurugram": {
+      "orders": 5239,
+      "fixed": 515200.0,
+      "assigned": 7527,
+      "paid_assigned": 3798,
+      "free_assigned": 3729,
+      "actual_cm": -265379.95,
+      "actual_stress": [
+        -290361.96,
+        -240397.95
+      ],
+      "actual_break_even_pct": 206.23,
+      "paid_cm": -226502.28,
+      "paid_stress": [
+        -255372.05,
+        -197632.5
+      ],
+      "paid_break_even_pct": 178.46,
+      "free_cm": -304977.01,
+      "free_stress": [
+        -325999.31,
+        -283954.71
+      ],
+      "free_break_even_pct": 245.07,
+      "paid_ci95": [
+        -249830.08,
+        -203174.47
+      ]
+    },
+    "Hyderabad": {
+      "orders": 5061,
+      "fixed": 515200.0,
+      "assigned": 7458,
+      "paid_assigned": 3731,
+      "free_assigned": 3727,
+      "actual_cm": -263896.17,
+      "actual_stress": [
+        -289026.56,
+        -238765.79
+      ],
+      "actual_break_even_pct": 205.01,
+      "paid_cm": -210871.1,
+      "paid_stress": [
+        -241303.99,
+        -180438.21
+      ],
+      "paid_break_even_pct": 169.29,
+      "free_cm": -316978.16,
+      "free_stress": [
+        -336800.34,
+        -297155.98
+      ],
+      "free_break_even_pct": 259.91,
+      "paid_ci95": [
+        -234934.22,
+        -186807.98
+      ]
+    },
+    "Mumbai": {
+      "orders": 8973,
+      "fixed": 515200.0,
+      "assigned": 12641,
+      "paid_assigned": 6254,
+      "free_assigned": 6387,
+      "actual_cm": -84421.58,
+      "actual_stress": [
+        -127499.42,
+        -41343.74
+      ],
+      "actual_break_even_pct": 119.6,
+      "paid_cm": -6085.75,
+      "paid_stress": [
+        -56997.17,
+        44825.68
+      ],
+      "paid_break_even_pct": 101.2,
+      "free_cm": -161126.19,
+      "free_stress": [
+        -196533.57,
+        -125718.8
+      ],
+      "free_break_even_pct": 145.51,
+      "paid_ci95": [
+        -36899.4,
+        24727.91
+      ]
+    }
+  },
+  "first": {
+    "Bengaluru": {
+      "orders": 5226,
+      "fixed": 257600.0,
+      "assigned": 14374,
+      "paid_assigned": 7119,
+      "free_assigned": 7255,
+      "actual_cm": 2939.1,
+      "actual_stress": [
+        -23114.81,
+        28993.01
+      ],
+      "actual_break_even_pct": 98.87,
+      "paid_cm": 42735.95,
+      "paid_stress": [
+        12702.35,
+        72769.54
+      ],
+      "paid_break_even_pct": 85.77,
+      "free_cm": -36111.72,
+      "free_stress": [
+        -58260.55,
+        -13962.89
+      ],
+      "free_break_even_pct": 116.3,
+      "paid_ci95": [
+        22804.98,
+        62666.91
+      ]
+    },
+    "Gurugram": {
+      "orders": 2672,
+      "fixed": 257600.0,
+      "assigned": 7527,
+      "paid_assigned": 3798,
+      "free_assigned": 3729,
+      "actual_cm": -130787.37,
+      "actual_stress": [
+        -143468.63,
+        -118106.1
+      ],
+      "actual_break_even_pct": 203.13,
+      "paid_cm": -114122.41,
+      "paid_stress": [
+        -128470.17,
+        -99774.66
+      ],
+      "paid_break_even_pct": 179.54,
+      "free_cm": -147760.68,
+      "free_stress": [
+        -158744.61,
+        -136776.75
+      ],
+      "free_break_even_pct": 234.52,
+      "paid_ci95": [
+        -127577.42,
+        -100667.41
+      ]
+    },
+    "Hyderabad": {
+      "orders": 2610,
+      "fixed": 257600.0,
+      "assigned": 7458,
+      "paid_assigned": 3731,
+      "free_assigned": 3727,
+      "actual_cm": -132057.34,
+      "actual_stress": [
+        -144611.6,
+        -119503.07
+      ],
+      "actual_break_even_pct": 205.19,
+      "paid_cm": -108946.31,
+      "paid_stress": [
+        -123811.68,
+        -94080.94
+      ],
+      "paid_break_even_pct": 173.29,
+      "free_cm": -155193.17,
+      "free_stress": [
+        -165433.85,
+        -144952.49
+      ],
+      "free_break_even_pct": 251.55,
+      "paid_ci95": [
+        -122966.23,
+        -94926.39
+      ]
+    },
+    "Mumbai": {
+      "orders": 4555,
+      "fixed": 257600.0,
+      "assigned": 12641,
+      "paid_assigned": 6254,
+      "free_assigned": 6387,
+      "actual_cm": -45235.77,
+      "actual_stress": [
+        -66472.2,
+        -23999.35
+      ],
+      "actual_break_even_pct": 121.3,
+      "paid_cm": -15019.51,
+      "paid_stress": [
+        -39277.56,
+        9238.54
+      ],
+      "paid_break_even_pct": 106.19,
+      "free_cm": -74822.83,
+      "free_stress": [
+        -93100.55,
+        -56545.12
+      ],
+      "free_break_even_pct": 140.94,
+      "paid_ci95": [
+        -32678.0,
+        2638.99
+      ]
+    }
+  },
+  "last": {
+    "Bengaluru": {
+      "orders": 4844,
+      "fixed": 257600.0,
+      "assigned": 14374,
+      "paid_assigned": 7119,
+      "free_assigned": 7255,
+      "actual_cm": -20754.83,
+      "actual_stress": [
+        -44439.34,
+        2929.69
+      ],
+      "actual_break_even_pct": 108.76,
+      "paid_cm": 32694.26,
+      "paid_stress": [
+        3664.83,
+        61723.68
+      ],
+      "paid_break_even_pct": 88.74,
+      "free_cm": -73201.97,
+      "free_stress": [
+        -91641.77,
+        -54762.17
+      ],
+      "free_break_even_pct": 139.7,
+      "paid_ci95": [
+        13246.86,
+        52141.65
+      ]
+    },
+    "Gurugram": {
+      "orders": 2567,
+      "fixed": 257600.0,
+      "assigned": 7527,
+      "paid_assigned": 3798,
+      "free_assigned": 3729,
+      "actual_cm": -134592.59,
+      "actual_stress": [
+        -146893.33,
+        -122291.84
+      ],
+      "actual_break_even_pct": 209.42,
+      "paid_cm": -112379.86,
+      "paid_stress": [
+        -126901.87,
+        -97857.85
+      ],
+      "paid_break_even_pct": 177.39,
+      "free_cm": -157216.33,
+      "free_stress": [
+        -167254.69,
+        -147177.96
+      ],
+      "free_break_even_pct": 256.62,
+      "paid_ci95": [
+        -126200.88,
+        -98558.84
+      ]
+    },
+    "Hyderabad": {
+      "orders": 2451,
+      "fixed": 257600.0,
+      "assigned": 7458,
+      "paid_assigned": 3731,
+      "free_assigned": 3727,
+      "actual_cm": -131838.84,
+      "actual_stress": [
+        -144414.95,
+        -119262.72
+      ],
+      "actual_break_even_pct": 204.83,
+      "paid_cm": -101924.79,
+      "paid_stress": [
+        -117492.31,
+        -86357.27
+      ],
+      "paid_break_even_pct": 165.47,
+      "free_cm": -161784.99,
+      "free_stress": [
+        -171366.49,
+        -152203.49
+      ],
+      "free_break_even_pct": 268.85,
+      "paid_ci95": [
+        -116763.01,
+        -87086.57
+      ]
+    },
+    "Mumbai": {
+      "orders": 4418,
+      "fixed": 257600.0,
+      "assigned": 12641,
+      "paid_assigned": 6254,
+      "free_assigned": 6387,
+      "actual_cm": -39185.81,
+      "actual_stress": [
+        -61027.23,
+        -17344.39
+      ],
+      "actual_break_even_pct": 117.94,
+      "paid_cm": 8933.76,
+      "paid_stress": [
+        -17719.62,
+        35587.14
+      ],
+      "paid_break_even_pct": 96.65,
+      "free_cm": -86303.35,
+      "free_stress": [
+        -103433.02,
+        -69173.69
+      ],
+      "free_break_even_pct": 150.38,
+      "paid_ci95": [
+        -10122.36,
+        27989.88
+      ]
+    }
+  }
+}

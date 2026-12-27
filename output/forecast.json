@@ -1,0 +1,169 @@
+{
+  "target": "Delivered night orders, all four cities, existing footprint and fee mix",
+  "history": [
+    3946,
+    3766,
+    3791,
+    3560,
+    3538,
+    3637,
+    3567,
+    3538
+  ],
+  "selected": "last_week",
+  "forecast": [
+    {
+      "week_start": "2026-11-23",
+      "week_end": "2026-11-29",
+      "orders": 3538,
+      "model_min": 3436,
+      "model_max": 3668,
+      "models": {
+        "last_week": 3538,
+        "trailing_three": 3581,
+        "expanding_mean": 3668,
+        "linear_trend": 3436,
+        "fading_waiver": 3459
+      }
+    },
+    {
+      "week_start": "2026-11-30",
+      "week_end": "2026-12-06",
+      "orders": 3538,
+      "model_min": 3384,
+      "model_max": 3668,
+      "models": {
+        "last_week": 3538,
+        "trailing_three": 3581,
+        "expanding_mean": 3668,
+        "linear_trend": 3384,
+        "fading_waiver": 3445
+      }
+    },
+    {
+      "week_start": "2026-12-07",
+      "week_end": "2026-12-13",
+      "orders": 3538,
+      "model_min": 3332,
+      "model_max": 3668,
+      "models": {
+        "last_week": 3538,
+        "trailing_three": 3581,
+        "expanding_mean": 3668,
+        "linear_trend": 3332,
+        "fading_waiver": 3436
+      }
+    },
+    {
+      "week_start": "2026-12-14",
+      "week_end": "2026-12-20",
+      "orders": 3538,
+      "model_min": 3281,
+      "model_max": 3668,
+      "models": {
+        "last_week": 3538,
+        "trailing_three": 3581,
+        "expanding_mean": 3668,
+        "linear_trend": 3281,
+        "fading_waiver": 3429
+      }
+    }
+  ],
+  "total_orders": 14152,
+  "model_totals": {
+    "last_week": 14152,
+    "trailing_three": 14324,
+    "expanding_mean": 14672,
+    "linear_trend": 13433,
+    "fading_waiver": 13769
+  },
+  "backtest": {
+    "last_week": {
+      "mae": 45.4,
+      "wape_pct": 1.273,
+      "bias": 3.0,
+      "mae_by_lead": [
+        55.0,
+        68.333,
+        3.5,
+        22.0
+      ]
+    },
+    "fading_waiver": {
+      "mae": 73.464,
+      "wape_pct": 2.06,
+      "bias": -71.702,
+      "mae_by_lead": [
+        45.377,
+        90.98,
+        92.296,
+        95.599
+      ]
+    },
+    "trailing_three": {
+      "mae": 79.867,
+      "wape_pct": 2.239,
+      "bias": 78.4,
+      "mae_by_lead": [
+        57.25,
+        57.222,
+        115.167,
+        167.667
+      ]
+    },
+    "expanding_mean": {
+      "mae": 165.77,
+      "wape_pct": 4.648,
+      "bias": 165.77,
+      "mae_by_lead": [
+        149.678,
+        150.094,
+        190.475,
+        227.75
+      ]
+    },
+    "linear_trend": {
+      "mae": 217.922,
+      "wape_pct": 6.11,
+      "bias": -217.922,
+      "mae_by_lead": [
+        118.142,
+        223.784,
+        319.95,
+        395.4
+      ]
+    }
+  },
+  "backtest_design": "After weeks 4 to 7, score every available lead up to four. Ten overlapping pairs, four distinct targets. Bias = forecast minus actual.",
+  "pairs_by_lead": [
+    4,
+    3,
+    2,
+    1
+  ],
+  "four_week_replay": {
+    "forecast": 14240,
+    "actual": 14280
+  },
+  "sensitivity_first_origin_3_mae": {
+    "fading_waiver": 74.463,
+    "last_week": 94.0,
+    "trailing_three": 131.0,
+    "linear_trend": 185.373,
+    "expanding_mean": 192.359
+  },
+  "economics": {
+    "variable_cm_per_order": 49.301677,
+    "weekly_fixed_cost": 257600.0,
+    "break_even_per_week": 5225,
+    "four_week_cm": -332682.67,
+    "four_week_cm_by_model": {
+      "last_week": -332682.67,
+      "trailing_three": -324202.78,
+      "expanding_mean": -307045.8,
+      "linear_trend": -368130.58,
+      "fading_waiver": -351565.21
+    }
+  },
+  "limitations": "Retrospective model selection with one full four-week replay. The range spans model choices, not a probability interval. No holiday adjustment. Assumes weeks 5 to 8 variable contribution per order."
+}
